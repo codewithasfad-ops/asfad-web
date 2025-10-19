@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Code With Asfad — Portfolio</title>
+<meta name="description" content="Web Design, MS Office, Freelance Projects by Code With Asfad">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+  --accent1:#ff0066;
+  --accent2:#00ccff;
+  --bg:#050505;
+  --muted:#bdbdbd;
+  --glass:rgba(255,255,255,0.05);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:radial-gradient(circle at top left,#0b0b0b,#000);
+  color:#fff;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+
+.container{max-width:1200px;margin:0 auto;padding:20px;}
+
+
+header{
+  position:sticky;
+  top:15px;
+  z-index:10;
+}
+.navbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.05);
+  padding:10px 20px;
+  border-radius:14px;
+  backdrop-filter:blur(6px);
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  font-size:18px;
+}
+.brand .logo{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  overflow:hidden;
+  border:2px solid var(--accent2);
+  box-shadow:0 0 15px var(--accent2);
+}
+.brand .logo img{width:100%;height:100%;object-fit:cover;}
+
+nav ul{display:flex;gap:18px;list-style:none;}
+nav a{padding:8px 10px;color:#ddd;border-radius:8px;font-weight:600;}
+nav a:hover{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#fff;}
+.cta{
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  border:none;color:#fff;font-weight:700;padding:8px 14px;
+  border-radius:10px;cursor:pointer;
+}
+.mobile-toggle{display:none;}
+.mobile-menu{display:none;position:absolute;right:10px;top:70px;background:rgba(255,255,255,0.05);border-radius:10px;padding:10px;}
+
+.hero{
+  display:grid;
+  grid-template-columns:1fr 350px;
+  align-items:center;
+  gap:30px;
+  margin-top:30px;
+}
+
+.hero p{color:var(--muted);margin-top:10px;}
+.actions{display:flex;gap:10px;margin-top:20px;}
+.btn-outline{
+  padding:10px 16px;
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:10px;
+  background:transparent;color:#fff;
+  cursor:pointer;
+}
+.btn-outline:hover{background:linear-gradient(90deg,var(--accent2),var(--accent1));}
+
+.profile{
+  text-align:center;
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:14px;padding:20px;
+}
+.avatar{
+  width:120px;height:120px;border-radius:50%;
+  overflow:hidden;margin:0 auto;
+  border:2px solid var(--accent2);
+  box-shadow:0 0 20px var(--accent2);
+}
+.avatar img{width:100%;height:100%;object-fit:cover;}
+.socials a{color:var(--accent2);margin:0 6px;font-size:18px;}
+.socials a:hover{color:var(--accent1);}
+
+
+section{margin-top:60px;}
+.section-title{font-size:22px;margin-bottom:18px;}
+.about-grid{display:grid;grid-template-columns:1fr 300px;gap:20px;}
+.skills{display:flex;flex-wrap:wrap;gap:10px;}
+.skill{
+  padding:8px 12px;
+  background:var(--glass);
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.06);
+}
+
+
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.service{
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.05);
+  padding:18px;border-radius:12px;text-align:center;
+}
+.service i{font-size:30px;color:var(--accent2);margin-bottom:8px;display:block;}
+.service:hover{transform:translateY(-5px);box-shadow:0 10px 40px rgba(0,0,0,0.5);}
+
+
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.project{
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:12px;
+  padding:14px;
+}
+.project:hover{transform:translateY(-5px);box-shadow:0 10px 40px rgba(0,0,0,0.5);}
+.project img{border-radius:8px;margin-bottom:10px;}
+
+
+.contact-card{
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:12px;
+  padding:20px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+.contact-card input,.contact-card textarea{
+  width:100%;
+  padding:10px;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:8px;color:#fff;
+}
+.contact-card button{
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  border:none;color:#fff;padding:10px 16px;
+  border-radius:10px;cursor:pointer;font-weight:600;
+}
+.contact-card button:hover{opacity:0.9;}
+
+
+footer{text-align:center;color:#888;margin-top:40px;font-size:14px;}
+
+
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;}
+  .about-grid{grid-template-columns:1fr;}
+  .services,.projects-grid{grid-template-columns:repeat(2,1fr);}
+  .contact-card{grid-template-columns:1fr;}
+  nav ul{display:none;}
+  .mobile-toggle{display:block;}
+}
+@media(max-width:600px){
+  .services,.projects-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+  <div class="navbar">
+    <div class="brand">
+      <div class="logo">
+        <img src="img.02.jpg" alt="Asfad">
+      </div>
+      <span>Code With Asfad</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="cta" onclick="scrollToSection('contact')">Hire Me</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Hi, I'm Asfad</h1>
+    <p>I design modern websites and help with MS Office projects. Turning ideas into clean, professional work.</p>
+    <div class="actions">
+      <button class="cta" onclick="window.open('https://wa.me/923232157513','_blank')">Message Me</button>
+      <button class="btn-outline" onclick="scrollToSection('projects')">View Projects</button>
+    </div>
+  </div>
+
+  <div class="profile">
+    <div class="avatar"><img src="img.02.jpg" alt="Asfad"></div>
+    <h3>Code With Asfad</h3>
+    <p style="color:#aaa;">Web Designer • Freelancer</p>
+    <div class="socials">
+      <a href="https://tiktok.com/@codewithasfad"><i class="fab fa-tiktok"></i></a>
+      <a href="mailto:codewithasfad@gmail.com"><i class="fa fa-envelope"></i></a>
+      <a href="https://github.com/codewithasfad-ops"><i class="fab fa-github"></i></a>
+      <a href="https://wa.me/923232157513"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <div class="about-grid">
+    <div>
+      <p>I’m a web designer and MS Office expert who builds professional projects with clean, attractive design. I help students and freelancers create portfolio websites and office-based tasks with perfection.</p>
+      <div class="skills">
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">MS Word</span>
+        <span class="skill">Excel</span>
+        <span class="skill">PowerPoint</span>
+        <span class="skill">Canva</span>
+        <span class="skill">Figma</span>
+      </div>
+    </div>
+    <img src="pic4.jpeg" alt="Work">
+  </div>
+</section>
+
+<section id="services">
+  <h2 class="section-title">Services</h2>
+  <div class="services">
+    <div class="service">
+      <i class="fa fa-code"></i>
+      <h4>Web Design</h4>
+      <p>Modern, responsive websites that stand out on every device.</p>
+    </div>
+    <div class="service">
+      <i class="fa fa-file-word"></i>
+      <h4>MS Office Work</h4>
+      <p>Assignments, reports, and presentations designed with clarity.</p>
+    </div>
+    <div class="service">
+      <i class="fa fa-laptop"></i>
+      <h4>Freelance Projects</h4>
+      <p>Custom projects and tasks for clients worldwide.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+    <div class="project">
+      <img src="https://cdn.pixabay.com/photo/2015/04/23/17/41/wordpress-736878_1280.jpg" alt="">
+      <h4>Personal Portfolio</h4>
+      <p>Clean, modern one-page portfolio site.</p>
+    </div>
+    <div class="project">
+      <img src="https://cdn.pixabay.com/photo/2017/02/05/17/30/office-2048127_1280.jpg" alt="">
+      <h4>MS Office Dashboard</h4>
+      <p>Excel-based professional report and chart templates.</p>
+    </div>
+    <div class="project">
+      <img src="https://cdn.pixabay.com/photo/2017/01/10/19/05/website-1965130_1280.jpg" alt="">
+      <h4>Landing Page</h4>
+      <p>High-converting modern landing pages.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact</h2>
+  <div class="contact-card">
+    <div>
+      <p>Let’s work together. Fill out the form or contact me directly on WhatsApp or Email.</p>
+      <ul>
+        <li><i class="fab fa-whatsapp"></i> +92 323 2157513</li>
+        <li><i class="fa fa-envelope"></i> codewithasfad@gmail.com</li>
+      </ul>
+    </div>
+    <form onsubmit="return false;">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Email" required>
+      <textarea rows="3" placeholder="Message"></textarea>
+      <button>Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> Code With Asfad — All Rights Reserved
+</footer>
+
+</div>
+
+<script>
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>
